@@ -1,0 +1,293 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    user-select: none;
+}
+
+html, body {
+    height: 100%;
+    overflow: hidden;
+}
+
+.page {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ============ COVER PAGE ============ */
+#coverPage {
+    background-color: #000;
+    cursor: pointer;
+}
+
+.member-box {
+    background-color: #444;
+    padding: 40px 50px;
+    border-radius: 15px;
+}
+
+.member-title {
+    color: blue;
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+.member-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.member-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.member-photo {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.member-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.member-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.member-name {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.member-detail {
+    color: #fff;
+    font-size: 14px;
+}
+
+/* ============ COUNTDOWN PAGE ============ */
+#countdownPage {
+    background-color: #000;
+}
+
+#countdownNumber {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 150px;
+    font-weight: 700;
+    color: #b39ddb;
+    text-shadow: 0 0 30px rgba(179, 157, 219, 0.5);
+}
+
+/* ============ GAME PAGE ============ */
+#gamePage {
+    background-color: #fff;
+    padding: 15px;
+}
+
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Score Panel */
+.score-panel {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+}
+
+.score-item {
+    text-align: center;
+}
+
+.score-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #000;
+    margin-bottom: 5px;
+}
+
+.score-value {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+}
+
+.hiscore-value {
+    font-size: 34px;
+    color: #000;
+}
+
+.current-score {
+    font-size: 100px;
+    color: #2e7d32;
+    line-height: 80px;
+}
+
+.time-value {
+    font-size: 34px;
+    color: #c62828;
+}
+
+/* Game Board Container */
+.board-container {
+    position: relative;
+}
+
+/* Tap Message */
+.tap-message {
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #daa520;
+    font-size: 28px;
+    font-weight: 600;
+    z-index: 10;
+    pointer-events: none;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    white-space: nowrap;
+    transition: opacity 0.5s ease-out;
+}
+
+.tap-message.fade-out {
+    opacity: 0;
+}
+
+/* Game Board */
+#gameBoard {
+    border-collapse: collapse;
+}
+
+#gameBoard td {
+    width: 70px;
+    height: 70px;
+    border: 2px solid #888;
+    background-color: #fff;
+    cursor: pointer;
+    position: relative;
+    transition: background-color 0.3s ease;
+}
+
+#gameBoard td.black-tile {
+    background-color: #000;
+    animation: fadeIn 0.3s ease;
+}
+
+#gameBoard td.green-tile {
+    background-color: #4caf50;
+}
+
+#gameBoard td .point-display {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 24px;
+    font-weight: 700;
+    color: #bbb;
+    pointer-events: none;
+    opacity: 1;
+    transition: opacity 0.5s ease-out;
+}
+
+#gameBoard td .point-display.fade-out {
+    opacity: 0;
+}
+
+/* End Message */
+.end-message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    font-size: 36px;
+    font-weight: 700;
+    z-index: 20;
+    text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.6), 
+                 -2px -2px 6px rgba(0, 0, 0, 0.4),
+                 0 0 20px rgba(0, 0, 0, 0.3);
+    line-height: 1.2;
+}
+
+.end-message.new-hiscore {
+    color: #c62828;
+}
+
+.end-message.time-up {
+    color: #c62828;
+}
+
+/* Point Bar */
+.point-bar-container {
+    width: 230px;
+}
+
+.point-bar {
+    width: 100%;
+    height: 15px;
+    border: 2px solid #000;
+    background-color: turquoise;
+    position: relative;
+    overflow: hidden;
+}
+
+.point-bar-fill {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 0%;
+    height: 100%;
+    background-color: blue;
+    transition: width 0.1s linear;
+}
+
+/* Play Again Message */
+.play-again {
+    font-size: 18px;
+    color: #333;
+    margin-top: 10px;
+    animation: pulse 1s ease-in-out infinite;
+}
+
+/* ============ ANIMATIONS ============ */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.15);
+    }
+}
+

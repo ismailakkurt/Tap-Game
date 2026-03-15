@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTIS 255 - Project - 2025</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <!-- Cover Page -->
+    <div id="coverPage" class="page">
+        <div class="member-box">
+            <h1 class="member-title">Project Members</h1>
+            <div class="member-list">
+                <div class="member-item">
+                    <div class="member-photo">
+                        <img src="1.jpeg" alt="Member 1">
+                    </div>
+                    <div class="member-info">
+                        <div class="member-name">Bora tüfekçioğlu</div>
+                        <div class="member-detail">Section: 02</div>
+                        <div class="member-detail">22302539</div>
+                    </div>
+                </div>
+                <div class="member-item">
+                    <div class="member-photo">
+                        <img src="2.jpeg" alt="Member 2">
+                    </div>
+                    <div class="member-info">
+                        <div class="member-name">İsmail Akkurt</div>
+                        <div class="member-detail">Section: 02</div>
+                        <div class="member-detail">22303352</div>
+                    </div>
+                </div>
+                <div class="member-item">
+                    <div class="member-photo">
+                        <img src="3.jpeg" alt="Member 3">
+                    </div>
+                    <div class="member-info">
+                        <div class="member-name">Berk sinan Öztürk</div>
+                        <div class="member-detail">Section: 04</div>
+                        <div class="member-detail">22301908</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Countdown Page -->
+    <div id="countdownPage" class="page hidden">
+        <div id="countdownNumber">3</div>
+    </div>
+
+    <!-- Game Page -->
+    <div id="gamePage" class="page hidden">
+        <div class="game-container">
+            <!-- Score Panel -->
+            <div class="score-panel">
+                <div class="score-item">
+                    <div class="score-label">HI-SCORE</div>
+                    <div class="score-value hiscore-value" id="hiScoreValue">0</div>
+                </div>
+                <div class="score-item">
+                    <div class="score-label">SCORE</div>
+                    <div class="score-value current-score" id="scoreValue">0</div>
+                </div>
+                <div class="score-item">
+                    <div class="score-label">TIME</div>
+                    <div class="score-value time-value" id="timeValue">10</div>
+                </div>
+            </div>
+
+            <!-- Game Board Container -->
+            <div class="board-container">
+                <div id="tapMessage" class="tap-message">Tap the black tiles!</div>
+                <table id="gameBoard">
+                    <tbody>
+                        <tr>
+                            <td data-row="0" data-col="0"></td>
+                            <td data-row="0" data-col="1"></td>
+                            <td data-row="0" data-col="2"></td>
+                            <td data-row="0" data-col="3"></td>
+                        </tr>
+                        <tr>
+                            <td data-row="1" data-col="0"></td>
+                            <td data-row="1" data-col="1"></td>
+                            <td data-row="1" data-col="2"></td>
+                            <td data-row="1" data-col="3"></td>
+                        </tr>
+                        <tr>
+                            <td data-row="2" data-col="0"></td>
+                            <td data-row="2" data-col="1"></td>
+                            <td data-row="2" data-col="2"></td>
+                            <td data-row="2" data-col="3"></td>
+                        </tr>
+                        <tr>
+                            <td data-row="3" data-col="0"></td>
+                            <td data-row="3" data-col="1"></td>
+                            <td data-row="3" data-col="2"></td>
+                            <td data-row="3" data-col="3"></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <!-- End Game Message -->
+                <div id="endMessage" class="end-message hidden"></div>
+            </div>
+
+            <!-- Point Bar -->
+            <div class="point-bar-container">
+                <div id="pointBar" class="point-bar">
+                    <div id="pointBarFill" class="point-bar-fill"></div>
+                </div>
+            </div>
+
+            <!-- Play Again Message -->
+            <div id="playAgainMessage" class="play-again hidden">Press F5 to play again</div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
+
